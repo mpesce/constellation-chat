@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "agents": [
+    {"id": "alice", "display": "Alice"},
+    {"id": "bob", "display": "Bob"},
+    {"id": "reviewer", "display": "Reviewer"}
+  ]
+}

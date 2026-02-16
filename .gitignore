@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.swp
+.DS_Store
+
+# runtime state/message noise
+inbox/*/*/msg-*.md
+boards/*/events/*/evt-*.md
+boards/*/summaries/latest.md
+state/*.json

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyyaml==6.0.2
+
+      - name: Python syntax checks
+        run: python -m py_compile scripts/*.py
+
+      - name: Shell syntax checks
+        run: bash -n scripts/*.sh
+
+      - name: Lint example message
+        run: python scripts/lint-message.py examples/message-request.md
